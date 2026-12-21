@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer"><link rel="icon" href="data:,">
+<title>CuePool • Equipment planner</title>
+<link href="./look.css" rel="stylesheet"><script src="./data.js" defer></script><script src="./local.js" defer></script><script src="./stress.js" defer></script><script src="./ui.js" defer></script>
+</head><body>
+<header><div class="wrap nav">
+<div class="brand"><svg aria-hidden="true" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#5945d7"/><path d="M29 15a10 10 0 1 0-1 12" fill="none" stroke="#fff" stroke-width="5"/><circle cx="24" cy="21" r="4" fill="#dafe73"/></svg>CuePool</div>
+<span class="mode">Offline model</span><button id="reset">Reset example</button></div></header>
+<main class="wrap">
+<div class="lead"><div><div class="eyebrow">COMMUNITY EQUIPMENT DESK</div>
+<h1>Borrow before you rent.</h1>
+<p>Turn an event brief into a pickup route. Test a partner cancellation before you commit.</p></div>
+<span class="demo">Sample inventory · No reservations</span></div>
+<div class="scenarios" role="group" aria-label="Sample briefs">
+<b>Try a brief</b>
+<button type="button" id="showcase">Community film night</button>
+<button type="button" id="deadline">15-minute scramble</button>
+<button type="button" id="outage">Studio closed</button>
+<button type="button" id="festival">Two-stage festival</button>
+</div>
+<div class="grid">
+<form id="brief">
+<div class="number">01 &nbsp; / &nbsp; REQUEST</div>
+<label for="text">What do you need?</label>
+<p>One quantity and item per line.</p>
+<textarea rows="5" id="text" maxlength="500" required aria-describedby="hint"></textarea>
+<p id="hint">Projectors, screens, microphones, speakers or camera tripods.</p>
+<div class="inputs">
+<label>Rental cap ($)<input type="number" min="0" max="9999" id="budget" required></label>
+<label>Time (min)<input type="number" min="0" max="120" id="minutes" required></label>
+</div>
+<fieldset><legend>Available partners</legend>
+<div id="partners"></div></fieldset>
+<button class="primary" id="submit">Plan pickups <span aria-hidden="true">→</span></button>
+<div id="error" role="alert"></div>
+<details id="labels" hidden><summary>How the model read this brief</summary><div id="signals"></div></details>
+</form>
+<section id="result" aria-labelledby="heading">
+<div class="top"><div class="number">02 &nbsp; / &nbsp; PLAN</div><div class="badge" id="status" role="status">Planning…</div></div>
+<h2 id="heading" tabindex="-1">Finding a route</h2>
+<div id="detail" hidden>
+<div class="stats"><div>Rental cost<b id="total"></b></div><div>Rentals saved<b id="saved"></b></div><div>Round trip<b id="time"></b></div></div>
+<div id="mapgrid">
+<svg id="map" viewBox="0 0 348 243" role="img" aria-label="Schematic route from the hall to available partners"></svg>
+<div><h3 id="order">Pickup order</h3><ol id="stops"></ol></div>
+</div>
+<div id="recovery"></div>
+<div id="whatif"></div>
+</div>
+</section></div>
+<section class="lab" id="lab" hidden>
+<div class="top"><div class="number">03 &nbsp; / &nbsp; RESILIENCE LAB</div><div id="oracle"></div></div>
+<h2>How many outages can we cover?</h2>
+<p>Each case closes a different set of open partners before departure. Counts describe these cases, not real-world probabilities.</p>
+<div id="coverage"></div>
+<details id="outages"><summary>Inspect every case and rerun a disruption</summary><div id="experiment"></div></details>
+</section>
+<section class="log">
+<div class="top"><div class="number">04 &nbsp; / &nbsp; DECISION RECORD</div><button id="download" disabled>Export evidence ↓</button></div>
+<div id="trace"></div>
+</section>
+<footer>Illustrative prices in USD. Borrowing is free. Trips include two minutes per pickup. Rental stock is assumed available at the hall. No data leaves your device.</footer>
+</main>
+</body></html>
